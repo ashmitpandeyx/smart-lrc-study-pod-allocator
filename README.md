@@ -1,88 +1,40 @@
 # Smart LRC Study Pod & Discussion Room Allocator
 
-A Python-based project designed to improve study pod and group discussion room allocation in a university library.
+Python project for Computational Thinking and Programming (2026CSAE100), Bennett University.
+Team: Ashmit Pandey, Parikshit, Rupesh, Swarnim Tiwari.
 
-## About the Project
+A simple terminal program for LRC study pods and GD rooms. Students reserve a pod, check in within
+20 minutes, and a "ghost sweep" frees reservations that were not used. If a zone is full, the program
+suggests a free pod in another wing or floor. A dashboard shows how much each zone is used.
 
-During busy academic periods, students may reserve study spaces but fail to arrive. This can leave valuable study spaces unused.
+**All data is sample / simulated. Time is a simulated clock in minutes.**
 
-Our project addresses this problem through a simple Python-based reservation system.
+## How to run
+1. Install Python 3 (nothing else is needed).
+2. Open a terminal in the `Python_Code` folder.
+3. `python main.py`
+4. Tests: `python test_cases.py`
 
-## Features
+## Menu
+| No. | Action | No. | Action |
+|-----|--------|-----|--------|
+| 1 | View all pods | 6 | Cancel a reservation |
+| 2 | Dashboard | 7 | Ghost sweep |
+| 3 | Reserve a pod | 8 | Move the clock |
+| 4 | Check in | 9 | Load sample data |
+| 5 | Check out | 0 | Save and exit |
 
-- Study pod and group discussion room reservations
-- Student ID validation
-- Prevention of duplicate bookings
-- 20-minute check-in rule
-- Automatic release of unused reservations (Ghost Sweep)
-- Alternative pod suggestions when a selected zone is full
-- Dashboard showing zone utilization
-- CSV-based data storage
-- Activity logging
-- Automated test cases
+Demo order: 9, 2, 3 (single pod, zone 2, ID S26CSEU3041, purpose 1, yes), 4 (GL-3, same ID), 8 (5), 7, 2, 5 (GL-3, same ID), 0.
 
-## Technologies Used
+## Folders
+- `Python_Code`: main.py, pods.csv, sample_data.csv, test_cases.py, test_results.txt
+- `Report`: Final_Report.docx (and PDF)
+- `Presentation`: Final_Presentation.pptx (speaker notes inside)
+- `Viva`: Viva_Questions.docx
+- `Screenshots`: terminal captures of real runs
+- `Diagrams`: flowcharts, trees, charts used in the report
 
-- Python 3
-- CSV
-- VS Code
-
-## Project Structure
-
-```text
-smart-lrc-study-pod-allocator/
-├── main.py
-├── pods.csv
-├── sample_data.csv
-├── test_cases.py
-├── test_results.txt
-├── README.md
-├── requirements.txt
-└── docs/
-```
-
-## How to Run
-
-1. Clone or download this repository.
-2. Open the project folder in VS Code.
-3. Open the terminal.
-4. Run:
-
-```bash
-python main.py
-```
-
-## Run Tests
-
-Execute:
-
-```bash
-python test_cases.py
-```
-
-**Testing result: 42 passed, 0 failed.**
-
-## Team Members
-
-- Ashmit Pandey – Team Leader
-- Parikshit
-- Rupesh
-- Swarnim Tiwari
-
-## Important Note
-
-This project uses simulated pod data, sample student IDs and a simulated clock. It is an academic prototype and is not connected to the actual Bennett University LRC reservation system.
-
-## Future Improvements
-
-- Real-time clock integration
-- Automatic background reservation release
-- Student ID verification
-- Graphical user interface
-- Database integration
-
-## Academic Project
-
-Computational Thinking and Programming (2026CSAE100)
-
-Bennett University | Academic Year 2026–27
+## Rules
+- Pod states: AVAILABLE, RESERVED, OCCUPIED
+- Check-in allowed up to and including 20 minutes after booking
+- GD room needs 3 to 6 students; one active booking per student
